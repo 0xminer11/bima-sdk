@@ -13,3 +13,6 @@ export * from "./observability/index.js";
 export { AccountableClient } from "./accountable/index.js";
 export { Registry, filterListRows, parseVaultId, type VerifiedVault } from "./registry/index.js";
 export { ChainClients } from "./rpc/index.js";
+export * from "./status/index.js";
+export * from "./positions/index.js";
+export { readSnapshots, toSummary, type VaultSnapshot } from "./state/index.js";
