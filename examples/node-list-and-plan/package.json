@@ -1,0 +1,17 @@
+{
+  "name": "example-node-list-and-plan",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@bima/vaults-sdk": "workspace:*",
+    "viem": "^2.31.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "~5.9.3"
+  }
+}

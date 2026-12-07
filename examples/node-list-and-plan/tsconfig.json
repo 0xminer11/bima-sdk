@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "declaration": false,
+    "types": ["node"],
+    "paths": { "@bima/vaults-sdk": ["../../packages/sdk/src/index.ts"] }
+  },
+  "include": ["src"]
+}
