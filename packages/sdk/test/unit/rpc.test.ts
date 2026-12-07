@@ -37,6 +37,31 @@ describe("ChainClients", () => {
     expect(w.chain.multicallBatches).toBe(0);
   });
 
+  it("retries a batch once when every call fails (lagging load-balanced node)", async () => {
+    const w = makeWorld();
+    w.chain.multicall = true;
+    await w.client.vaults.list(); // verified
+    const orig = w.chain.request.bind(w.chain);
+    let laggy = 1;
+    w.chain.request = async (r) => {
+      if (r.method === "eth_call" && laggy > 0) {
+        laggy--;
+        // a node behind the pinned block: aggregate3 succeeds but every sub-call reverts
+        const saved = new Map(w.chain.contracts);
+        w.chain.contracts.clear();
+        try {
+          return await orig(r);
+        } finally {
+          for (const [k, v] of saved) w.chain.contracts.set(k, v);
+        }
+      }
+      return orig(r);
+    };
+    const [v] = await w.client.vaults.list();
+    expect(v?.status).toBe("deposit-open");
+    expect(laggy).toBe(0);
+  });
+
   it("reports RPC_ERROR when the block can't be read and emits onRequest/onError", async () => {
     const onRequest = vi.fn();
     const onError = vi.fn();

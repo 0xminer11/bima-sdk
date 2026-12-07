@@ -15,7 +15,9 @@ import { BimaErrorCode } from "../errors/codes.js";
 import { toBimaError } from "../errors/decode.js";
 import { safeHook, type Hooks } from "../observability/hooks.js";
 import type { Logger } from "../observability/logger.js";
-import { mapLimit } from "../util/index.js";
+import { mapLimit, sleep } from "../util/index.js";
+
+const BATCH_RETRY_DELAY_MS = 400;
 
 export type ReadResult<T = unknown> =
   { status: "success"; result: T } | { status: "failure"; error: unknown };
@@ -138,8 +140,26 @@ export class ChainClients {
   /**
    * Reads every call at `blockNumber`. Never throws for individual call failures; throws
    * `RPC_ERROR` only if the batch as a whole could not be executed.
+   *
+   * If every call of a multi-call batch fails, the batch is retried once: load-balanced public
+   * RPCs sometimes route a block-pinned call to a node that is behind, which answers with every
+   * call reverting. Partial failures are legitimate and are returned as-is.
    */
   async readMany(
+    chainId: ChainId,
+    calls: readonly ContractFunctionParameters[],
+    blockNumber: bigint,
+  ): Promise<ReadResult[]> {
+    const first = await this.readManyOnce(chainId, calls, blockNumber);
+    if (calls.length > 1 && first.every((r) => r.status === "failure")) {
+      this.opts.logger.debug("Every call in the batch failed; retrying once", { chainId });
+      await sleep(BATCH_RETRY_DELAY_MS);
+      return this.readManyOnce(chainId, calls, blockNumber);
+    }
+    return first;
+  }
+
+  private async readManyOnce(
     chainId: ChainId,
     calls: readonly ContractFunctionParameters[],
     blockNumber: bigint,
