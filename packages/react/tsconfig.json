@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "declaration": false,
+    "jsx": "react-jsx",
+    "types": ["node"],
+    "paths": {
+      "@bima/vaults-sdk": ["../sdk/src/index.ts"],
+      "@bima/vaults-sdk/viem": ["../sdk/src/viem/index.ts"]
+    }
+  },
+  "include": ["src", "test", "*.config.ts"]
+}
