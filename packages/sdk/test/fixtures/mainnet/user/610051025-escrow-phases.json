@@ -1,0 +1,34 @@
+{
+  "loan_token_decimals": 18,
+  "phases": [
+    {
+      "date": null,
+      "key": "usdc_funded",
+      "status": "IN_PROGRESS",
+      "your_share": 0
+    },
+    {
+      "amount": 0,
+      "date": null,
+      "key": "you_borrowed",
+      "shares_locked": 0,
+      "status": "UPCOMING"
+    },
+    {
+      "date": null,
+      "key": "loan_running",
+      "status": "UPCOMING"
+    },
+    {
+      "date": null,
+      "key": "bima_repaid",
+      "status": "UPCOMING"
+    },
+    {
+      "amount_owed": 0,
+      "date": null,
+      "key": "you_repay",
+      "status": "UPCOMING"
+    }
+  ]
+}

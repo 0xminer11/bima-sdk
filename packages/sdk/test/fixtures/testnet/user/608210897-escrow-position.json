@@ -1,0 +1,10 @@
+{
+  "can_claim": false,
+  "can_repay": false,
+  "loan_claimed": 0,
+  "loan_token_decimals": 18,
+  "pending_loan": 0,
+  "reclaimed": false,
+  "shares_decimals": 6,
+  "shares_held": 0
+}

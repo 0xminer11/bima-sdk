@@ -1,0 +1,193 @@
+{
+  "loan": {
+    "active": true,
+    "approved": true,
+    "calendar_anchor": null,
+    "chain_id": 56,
+    "company_info": "Bima builds onchain structured products that make borrowing against digital assets more affordable. Its Bitcoin collar-loan product combines collateralized lending with options strategies to subsidize borrowing costs.\n\nBuilt using Accountable’s vault infrastructure, the product pairs a sold call with a purchased put, establishing an upside cap and downside protection for the loan term. Net option premiums help fund borrowing costs, enabling 0% scheduled cash interest where pricing permits, without margin calls or mid-term liquidation under the agreed structure. Fees, repayment obligations, and custody and counterparty risks remain.\n\nStarting with Bitcoin, Bima aims to expand access to practical financing across digital assets.",
+    "company_name": "Bima Labs",
+    "company_twitter": "https://x.com/BimaBTC",
+    "company_url": "https://www.bima.money/",
+    "company_wordmark_logo": "/api/loan/610211317/logo?v=95d7850f1a9fa86bb7cf43c6fabe56761bfa74913cba53c0c8b4f25d050ba621",
+    "created_at": "Wed, 21 Oct 2026 13:12:46 GMT",
+    "custom_badge": null,
+    "deposit_gateway_active": null,
+    "deposit_gateway_address": null,
+    "display_name": null,
+    "dvn_dashboard_url": null,
+    "dvn_dfid": null,
+    "escrow_address": "0xad77ea29c84ef6b831a70d6f2db1283648908e46",
+    "featured": false,
+    "hide_metrics_until_signed": false,
+    "id": 610211317,
+    "indicative_apy": null,
+    "integrations_enabled": false,
+    "is_pre_deposit": false,
+    "kyc": false,
+    "label": "CREDIT",
+    "loan_address": "0x5138C0b0da26c755e5c6B888b654bF4E0426911F",
+    "loan_implementation": "COLLATERAL_FIXED_TERM",
+    "pending_calendar_anchor": null,
+    "share_price_cutoff_ts": null,
+    "supports_deposit_gateway": null,
+    "supports_instant_redeem_max_age": null,
+    "vault_strategy": "Bima’s collar-loan vault lets you borrow stablecoins against your collateral while using options to subsidize borrowing costs.\n\nDeposit collateral Choose a vault and review its loan amount, duration, upside cap, downside protection level, and fees. Deposits are pooled for execution when the deposit window closes.\n\nThe vault executes the collar Through a prime broker or OTC counterparty, the vault sells a call and buys a put. Selling the call generates premium in exchange for capping appreciation above an agreed price. Buying the put provides contractual protection against losses below an agreed price at expiry.\n\nThe remaining premium helps fund borrowing costs, enabling 0% scheduled cash interest where pricing permits. Fees still apply.\n\nClaim your stablecoins Once execution and funding are complete, claim your allocated stablecoins. Your collateral remains committed for the fixed term.\n\nNo price-triggered margin calls Under the agreed structure, price movements do not trigger margin calls or mid-term liquidation. You do not need to add collateral simply because its market price falls.\n\nRepay and settle At maturity, repay your loan and any outstanding amounts. The options also settle:\n\n• Between the strikes, neither option has an intrinsic payout. • Above the call strike, appreciation above the cap is owed to the counterparty. • Below the put strike, the put payout offsets further collateral losses.\n\nYou then redeem the remaining collateral according to the vault’s settlement terms. The original number of tokens is not guaranteed to be returned.\n\nThe trade-off You accept capped upside to reduce cash borrowing costs. Principal remains repayable, and failure to repay can result in collateral recovery. Smart contract, custody, counterparty, and settlement risks remain.",
+    "verification": {
+      "api": "",
+      "config": {
+        "chart": {
+          "customDomain": [
+            50,
+            150
+          ],
+          "height": 243
+        },
+        "headerDataOverride": {
+          "interval": "Live",
+          "verifiability": "from_data"
+        },
+        "splitStrategy": "reserves_split",
+        "table": {
+          "title": "Strategy Distribution",
+          "withValue": true
+        }
+      },
+      "is_tbd": true,
+      "private_config": null,
+      "project": "bima",
+      "type": "por_summary",
+      "url": ""
+    },
+    "verification_level": null,
+    "visible": true,
+    "yield_source": null
+  },
+  "loan_computed": {
+    "all_points_apy_boost": {
+      "boosts_by_points": [],
+      "total_apy_boost_percent": 0
+    },
+    "apy_30d": null,
+    "apy_7d": 0,
+    "apy_inception_annualized": null,
+    "borrowed_usd": 0,
+    "can_ask_for_withdraw": false,
+    "can_deposit": false,
+    "debt_usd": 0,
+    "effective_ltv": null,
+    "id": 8449429,
+    "is_fulfilled": false,
+    "is_opportunity_expired": true,
+    "lenders_addresses": [],
+    "loan_id": 610211317,
+    "max_ltv": null,
+    "net_apy": 0,
+    "rewards": false,
+    "rewards_apy_boost": {
+      "boosts_by_token": [],
+      "total_apy_boost_percent": 0
+    },
+    "total_return_all": null,
+    "tvl": 0,
+    "tvl_in_usd": 0,
+    "tvl_yield": 0
+  },
+  "on_chain_loan": {
+    "fee_manager": {
+      "BASIS_POINTS": 1000000,
+      "establishmentFee": 0,
+      "managementFee": 10000,
+      "managementFeeManagerSplit": 500000,
+      "managementFeeProtocolSplit": 500000,
+      "managerSplit": 500000,
+      "performanceFee": 100000,
+      "protocolSplit": 500000,
+      "treasury": "0x4B07AaA370189E5603DF56C84f59c5A59181BFB1"
+    },
+    "loan": {
+      "BASIS_POINTS": 1000000,
+      "borrower": "0x35433cEFaf31B17076e3ae157C213F7924028Ba2",
+      "escrow": "0xaD77ea29C84eF6B831A70d6f2db1283648908e46",
+      "feeManager": "0x58D184d0609EA5ab7Bc1D42deafD255B9a094226",
+      "globals": "0x979129D656a0355f0512E448fa908d68C1fD6207",
+      "investmentManager": "0x35433cEFaf31B17076e3ae157C213F7924028Ba2",
+      "loan": {
+        "acceptGracePeriod": 172800,
+        "claimableInterest": 0,
+        "depositPeriod": 864000,
+        "drawableFunds": 0,
+        "duration": 31104000,
+        "interestInterval": 31104000,
+        "interestRate": 0,
+        "lateInterestGracePeriod": 172800,
+        "lateInterestPenalty": 0,
+        "maxCapacity": 1e+24,
+        "minCapacity": 1e+21,
+        "minDeposit": 10000000000000000,
+        "minRedeem": 10000000000000000,
+        "outstandingInterest": 0,
+        "outstandingPrincipal": 0,
+        "reserveThreshold": 0,
+        "startTime": 0,
+        "termsSetTime": 1792588620,
+        "termsUpdateTime": 0,
+        "withdrawalPeriod": 0
+      },
+      "loanState": 1,
+      "maxDeposit": 0,
+      "operationsAdminEnabled": false,
+      "paused": false,
+      "penaltiesEnabled": false,
+      "pendingBorrower": "0x0000000000000000000000000000000000000000",
+      "priceOracle": "0x0000000000000000000000000000000000000000",
+      "proofSigner": "0x0000000000000000000000000000000000000000",
+      "rewards": "0x0000000000000000000000000000000000000000",
+      "safetyModule": "0x0000000000000000000000000000000000000000",
+      "securityAdminEnabled": false,
+      "timeDelinquent": 0,
+      "vault": "0x40591d6eC4E7013E39b7e10fC02caace79fC6e98",
+      "version": 2
+    },
+    "loan_token": {
+      "address": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+      "decimals": 18,
+      "name": "USD Coin",
+      "symbol": "USDC",
+      "totalSupply": 1.488999877439804e+27
+    },
+    "reclaim_grace_period": 2592000,
+    "vault": {
+      "asset": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+      "assetShareRatio": 1e+36,
+      "decimals": 18,
+      "name": "BIMA WBNB/USDC NOV26-27",
+      "onchain_name": "BIMA WBNB/USDC NOV26-27",
+      "permissionLevel": 0,
+      "precision": 1e+36,
+      "queue": {
+        "lastRequestId": 0,
+        "nextRequestId": 1
+      },
+      "reservedLiquidity": 0,
+      "share": "0x40591d6eC4E7013E39b7e10fC02caace79fC6e98",
+      "sharePrice": 1e+36,
+      "signer": "0x0000000000000000000000000000000000000000",
+      "strategy": "0x5138C0b0da26c755e5c6B888b654bF4E0426911F",
+      "symbol": "bimawBNBNOV26",
+      "totalAssets": 0,
+      "totalQueuedShares": 0,
+      "totalSupply": 0,
+      "transferableShares": true
+    },
+    "vault_access": {
+      "permissionLevel": 0,
+      "signer": "0x0000000000000000000000000000000000000000"
+    },
+    "vault_asset": {
+      "decimals": 18,
+      "name": "Wrapped BNB",
+      "symbol": "WBNB",
+      "totalSupply": 1.5649379860953827e+24
+    }
+  }
+}

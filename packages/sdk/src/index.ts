@@ -10,3 +10,6 @@ export * from "./errors/index.js";
 export * from "./abis/index.js";
 export * from "./units/index.js";
 export * from "./observability/index.js";
+export { AccountableClient } from "./accountable/index.js";
+export { Registry, filterListRows, parseVaultId, type VerifiedVault } from "./registry/index.js";
+export { ChainClients } from "./rpc/index.js";
