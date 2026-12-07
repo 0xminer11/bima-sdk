@@ -36,6 +36,8 @@ export interface ClientInternals {
   estimatedBlockTime(chainId: ChainId): number;
   /** Rebuilds a plan from fresh state using its original input. */
   rebuild(plan: TxPlan): Promise<TxPlan>;
+  /** The verified registry entry for a vault id, if loaded. */
+  vault(id: VaultId): VerifiedVault | undefined;
 }
 
 export function getInternals(client: BimaVaultsClient): ClientInternals {
@@ -286,6 +288,7 @@ export function createBimaVaults(cfg: BimaVaultsConfig): BimaVaultsClient {
   };
 
   const internals: ClientInternals = {
+    vault: (id) => registry.peek(id),
     publicClient: (chainId) => clients.get(chainId),
     estimatedBlockTime: (chainId) => clients.estimatedBlockTime(chainId),
     rebuild: async (plan) => {
