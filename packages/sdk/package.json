@@ -59,7 +59,7 @@
     "docs:api": "typedoc"
   },
   "dependencies": {
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "peerDependencies": {
     "viem": "^2.31.0"

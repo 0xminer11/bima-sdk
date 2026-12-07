@@ -1,5 +1,5 @@
 import type { PublicClient } from "viem";
-import { z } from "zod";
+import * as z from "zod/mini";
 import { BimaError } from "../errors/BimaError.js";
 import { BimaErrorCode } from "../errors/codes.js";
 import type { Hooks } from "../observability/hooks.js";
@@ -48,32 +48,36 @@ export interface ResolvedConfig {
   maxTermDays: number;
 }
 
-const urlSchema = z
-  .string()
-  .url()
-  .refine((u) => /^(https?|wss?):\/\//i.test(u), "RPC URL must be http(s) or ws(s)");
+const urlSchema = z.url({
+  protocol: /^(https?|wss?)$/,
+  error: "RPC URL must be an http(s) or ws(s) URL",
+});
 
-const rpcValue = z.union([z.literal(PUBLIC_RPC), urlSchema, z.array(urlSchema).min(1)]);
+const rpcValue = z.union([
+  z.literal(PUBLIC_RPC),
+  urlSchema,
+  z.array(urlSchema).check(z.minLength(1)),
+]);
 
 const configSchema = z.object({
   environment: z.enum(["mainnet", "testnet"]),
   rpc: z.record(z.string(), rpcValue),
-  publicClients: z.record(z.string(), z.any()).optional(),
-  accountable: z
-    .object({
-      baseUrl: z
-        .object({ mainnet: z.string().url().optional(), testnet: z.string().url().optional() })
-        .strict()
-        .optional(),
-      fetch: z.function().optional(),
-      timeoutMs: z.number().int().positive().max(120_000).optional(),
-    })
-    .strict()
-    .optional(),
-  cache: z.object({ registryTtlMs: z.number().int().nonnegative().optional() }).strict().optional(),
-  maxTermDays: z.number().int().positive().optional(),
-  logger: z.any().optional(),
-  hooks: z.any().optional(),
+  publicClients: z.optional(z.record(z.string(), z.any())),
+  accountable: z.optional(
+    z.strictObject({
+      baseUrl: z.optional(
+        z.strictObject({ mainnet: z.optional(z.url()), testnet: z.optional(z.url()) }),
+      ),
+      fetch: z.optional(
+        z.custom<typeof fetch>((v) => typeof v === "function", "fetch must be a function"),
+      ),
+      timeoutMs: z.optional(z.int().check(z.positive(), z.maximum(120_000))),
+    }),
+  ),
+  cache: z.optional(z.strictObject({ registryTtlMs: z.optional(z.int().check(z.nonnegative())) })),
+  maxTermDays: z.optional(z.int().check(z.positive())),
+  logger: z.optional(z.any()),
+  hooks: z.optional(z.any()),
 });
 
 export function resolveConfig(cfg: BimaVaultsConfig, logger: Logger): ResolvedConfig {

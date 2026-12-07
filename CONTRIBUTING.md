@@ -19,6 +19,10 @@ pnpm check:packages    # publint + @arethetypeswrong/cli
 pnpm size              # size-limit budgets (core ≤ 40 kB, /viem ≤ 8 kB, react ≤ 8 kB gzip)
 ```
 
+`pnpm audit --prod` covers the published packages. The examples are private and declare all
+their packages as devDependencies, so advisories in their wallet-connector tree (wagmi →
+WalletConnect / MetaMask SDK) don't block CI; keep the examples' versions current anyway.
+
 ## Fixtures, fork and live tests
 
 - `pnpm fixtures:record` re-records real Accountable list/detail/user responses into

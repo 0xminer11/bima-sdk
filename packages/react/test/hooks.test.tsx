@@ -123,7 +123,7 @@ describe("hooks", () => {
     await act(async () => {
       await result.current.execute(plan);
     });
-    expect(result.current.status).toBe("success");
+    await waitFor(() => expect(result.current.status).toBe("success"));
     expect(result.current.step).toBe(2);
     expect(result.current.hashes).toEqual(["0xaa", "0xbb"]);
     expect(result.current.result).toEqual({ sharesOut: E18 });
@@ -139,7 +139,7 @@ describe("hooks", () => {
     await act(async () => {
       await result.current.execute(plan).catch(() => {});
     });
-    expect(result.current.status).toBe("error");
+    await waitFor(() => expect(result.current.status).toBe("error"));
     expect((result.current.error as { code?: string }).code).toBe("USER_REJECTED");
 
     execMock.mockClear();
@@ -150,7 +150,7 @@ describe("hooks", () => {
       await act(async () => {
         await noWallet.result.current.execute(plan).catch((e) => (err = e));
       });
-      expect(noWallet.result.current.status).toBe("error");
+      await waitFor(() => expect(noWallet.result.current.status).toBe("error"));
       expect((err as Error).message).toMatch(/No wallet connected/);
       expect(execMock).not.toHaveBeenCalled();
     } finally {

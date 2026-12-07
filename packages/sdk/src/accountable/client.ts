@@ -1,5 +1,5 @@
 import type { Address } from "viem";
-import type { ZodType, ZodTypeDef } from "zod";
+import type { ZodMiniType } from "zod/mini";
 import type { ChainId } from "../config/chains.js";
 import { BimaError } from "../errors/BimaError.js";
 import { BimaErrorCode } from "../errors/codes.js";
@@ -123,7 +123,7 @@ export class AccountableClient {
     return this.parse(path, escrowPhasesSchema, await this.getJson(path, o));
   }
 
-  private parse<T>(path: string, schema: ZodType<T, ZodTypeDef, unknown>, body: unknown): T {
+  private parse<T>(path: string, schema: ZodMiniType<T>, body: unknown): T {
     const r = schema.safeParse(body);
     if (!r.success) throw badResponse(path, r.error.issues);
     return r.data;
