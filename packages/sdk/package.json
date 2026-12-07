@@ -1,0 +1,93 @@
+{
+  "name": "@bima/vaults-sdk",
+  "version": "0.0.0",
+  "description": "Wallet-agnostic SDK for integrating Bima Credit vaults: discovery, live status, and unsigned transaction plans.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./viem": {
+      "import": {
+        "types": "./dist/viem/index.d.ts",
+        "default": "./dist/viem/index.js"
+      },
+      "require": {
+        "types": "./dist/viem/index.d.cts",
+        "default": "./dist/viem/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "viem": [
+        "./dist/viem/index.d.ts"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --project unit",
+    "test:coverage": "vitest run --project unit --coverage",
+    "test:fork": "vitest run --project fork",
+    "test:live": "BIMA_LIVE=1 vitest run --project live",
+    "fixtures:record": "tsx scripts/record-fixtures.ts",
+    "check:package": "publint && attw --pack . --profile node16",
+    "size": "size-limit",
+    "docs:api": "typedoc"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  },
+  "peerDependencies": {
+    "viem": "^2.31.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "keywords": [
+    "bima",
+    "vaults",
+    "wallet",
+    "viem",
+    "erc4626",
+    "erc7540"
+  ],
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@size-limit/preset-small-lib": "^11.2.0",
+    "@types/node": "^20.19.43",
+    "@vitest/coverage-v8": "^3.2.7",
+    "publint": "^0.3.25",
+    "size-limit": "^11.2.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.23.15",
+    "typedoc": "^0.28.20",
+    "typescript": "~5.9.3",
+    "viem": "^2.58.10",
+    "vitest": "^3.2.7"
+  }
+}

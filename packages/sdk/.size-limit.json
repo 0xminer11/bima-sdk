@@ -1,0 +1,18 @@
+[
+  {
+    "name": "core (ESM, excluding viem)",
+    "path": "dist/index.js",
+    "import": "*",
+    "ignore": ["viem"],
+    "limit": "40 kB",
+    "gzip": true
+  },
+  {
+    "name": "@bima/vaults-sdk/viem (excluding viem and core)",
+    "path": "dist/viem/index.js",
+    "import": "*",
+    "ignore": ["viem", "@bima/vaults-sdk"],
+    "limit": "8 kB",
+    "gzip": true
+  }
+]
