@@ -6,5 +6,12 @@
   "readme": "none",
   "excludePrivate": true,
   "excludeInternal": true,
-  "tsconfig": "tsconfig.json"
+  "tsconfig": "tsconfig.json",
+  "excludeExternals": true,
+  "externalPattern": ["**/node_modules/**"],
+  "validation": {
+    "notExported": false,
+    "invalidLink": true
+  },
+  "treatValidationWarningsAsErrors": false
 }

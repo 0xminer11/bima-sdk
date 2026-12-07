@@ -27,9 +27,13 @@ import type { BimaVaultsClient, ListQuery, TxPlan, VaultId, VaultSummary } from 
 import { parseAmount } from "./units/index.js";
 import { assertAddress, mapLimit, throwIfAborted } from "./util/index.js";
 
-/** Internal hooks for the `/viem` executor and React package. Not part of the public API. */
+/**
+ * Internal hooks for the `/viem` executor and React package. Not part of the public API.
+ * @internal
+ */
 export const INTERNAL = Symbol.for("@bima/vaults-sdk/internal");
 
+/** @internal */
 export interface ClientInternals {
   publicClient(chainId: ChainId): PublicClient;
   /** Current block-time estimate for `chainId` (from the last observed block). */
@@ -40,6 +44,7 @@ export interface ClientInternals {
   vault(id: VaultId): VerifiedVault | undefined;
 }
 
+/** @internal */
 export function getInternals(client: BimaVaultsClient): ClientInternals {
   const internals = (client as unknown as Record<symbol, ClientInternals | undefined>)[INTERNAL];
   if (!internals) {
